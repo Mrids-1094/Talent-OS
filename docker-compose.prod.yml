@@ -1,0 +1,53 @@
+version: "3.9"
+
+# Production overrides — run with:
+#   docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  postgres:
+    restart: always
+    # Remove local port exposure in production; only accessible via talentos_net
+    ports: []
+
+  redis:
+    restart: always
+    ports: []
+
+  backend:
+    restart: always
+    volumes: []           # No source mount in production
+    command: >
+      sh -c "alembic upgrade head &&
+             gunicorn app.main:app
+               --worker-class uvicorn.workers.UvicornWorker
+               --workers 4
+               --worker-tmp-dir /dev/shm
+               --bind 0.0.0.0:8000
+               --access-logfile -
+               --error-logfile -"
+
+  frontend:
+    build:
+      target: runner   # Multi-stage production target
+    restart: always
+    volumes: []
+    command: node server.js
+
+  nginx:
+    image: nginx:alpine
+    container_name: talentos_nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - nginx_certs:/etc/nginx/certs
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - talentos_net
+
+volumes:
+  nginx_certs:

@@ -1,0 +1,47 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+gunicorn==23.0.0
+
+# LangGraph + LangChain
+langgraph==0.2.62
+langgraph-checkpoint-postgres==2.0.8
+langchain==0.3.14
+langchain-anthropic==0.3.3
+langchain-openai==0.3.1
+langchain-community==0.3.14
+
+# Database
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+psycopg[binary,pool]==3.2.3
+alembic==1.14.0
+pgvector==0.3.6
+
+# Embeddings & search
+sentence-transformers==3.3.1
+numpy==1.26.4
+
+# Redis
+redis[hiredis]==5.2.1
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.19
+
+# Config & validation
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# HTTP
+httpx==0.28.1
+aiohttp==3.11.11
+
+# Retries & resilience
+tenacity==9.0.0
+
+# Utilities
+python-dateutil==2.9.0.post0
+orjson==3.10.12
